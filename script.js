@@ -1,4 +1,17 @@
 cards = document.querySelector("#container");
+form = document.querySelector("#book-form");
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    read = formData.has("read-bool") ? true : false;
+
+    addBookToLibrary(formData.get("author"), formData.get("title"), formData.get("pages"), read);
+
+    form.reset();
+});
 
 const myLibrary = [];
 
@@ -31,7 +44,7 @@ function display() {
         const book = myLibrary[index];
         const element = document.createElement("div");
         element.classList.add("card");
-        
+
         let read = false;
         if (book.read) {
             read = "read";

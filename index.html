@@ -9,6 +9,24 @@
 </head>
 
 <body>
+    <button command="show-modal" commandfor="form-container">Add Book</button>
+
+    <dialog id="form-container">
+        <form id="book-form">
+            <label for="title">Title</label><br>
+            <input type="text" id="title" name="title" required><br>
+            <label for="author">Author</label><br>
+            <input type="text" id="author" name="author"  required><br>
+            <label for="pages">Page Count</label><br>
+            <input type="number" id="pages" min="1" name="pages"  required><br>
+            <label for="read-bool">Finished reading?</label><br>
+            <input type="checkbox" id="read-bool" name="read-bool"><br>
+            <input id="add-button" type="submit" value="Add">
+        </form>
+
+        <button commandfor="form-container" command="close">Close</button>
+    </dialog>
+
     <div id="container">
     </div>
     
