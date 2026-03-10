@@ -22,3 +22,9 @@
     right: 5px;
     bottom: 5px;
 }
+
+.toggle-button {
+    position: absolute;
+    left: 5px;
+    bottom: 5px;
+}

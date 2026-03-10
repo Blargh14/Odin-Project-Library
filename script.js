@@ -13,6 +13,22 @@ document.addEventListener("click", (e) => {
         });
 
         e.target.parentElement.remove();
+    } else if (e.target.classList[0] === "toggle-button") {
+        myLibrary.forEach((element, index) => {
+            if (element.id === e.target.parentElement.dataset.id) {
+                const book = element;
+                book.toggle();
+
+                let read = false;
+                if (book.read) {
+                    read = "read";
+                } else {
+                    read = "unread";
+                }
+
+                e.target.parentElement.childNodes[0].textContent = `Title: ${book.title}\nAuthor: ${book.author}\n# of pages: ${book.pages}\nStatus: ${read}\nID: ${book.id}`;
+            }
+        });
     }
 });
 
@@ -34,6 +50,9 @@ function Book(author, title, pages, read) {
     this.title = title;
     this.pages = pages;
     this.read = read;
+    this.toggle = function() {
+        this.read = !this.read;
+    }
 }
 
 function addBookToLibrary(author, title, pages, read) {
@@ -74,7 +93,13 @@ function display() {
         button.classList = "remove-button";
         button.textContent = "Remove";
 
+        const button2 = document.createElement("button");
+
+        button2.classList = "toggle-button";
+        button2.textContent = "Read/Unread";
+
         element.append(button);
+        element.append(button2);
 
         cards.append(element);
     }
