@@ -1,6 +1,21 @@
 cards = document.querySelector("#container");
 form = document.querySelector("#book-form");
 
+const myLibrary = [];
+
+document.addEventListener("click", (e) => {
+    if (e.target.classList[0] === "remove-button") {
+        myLibrary.forEach((element, index) => {
+            if (element.id === e.target.parentElement.dataset.id) {
+                myLibrary.splice(index, 1);
+                // break; doesn't exist in forEach apparently. Use different method if performance is a concern.
+            }
+        });
+
+        e.target.parentElement.remove();
+    }
+});
+
 form.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -12,8 +27,6 @@ form.addEventListener("submit", (e) => {
 
     form.reset();
 });
-
-const myLibrary = [];
 
 function Book(author, title, pages, read) {
     this.id = crypto.randomUUID();
@@ -53,6 +66,15 @@ function display() {
         }
 
         element.textContent = `Title: ${book.title}\nAuthor: ${book.author}\n# of pages: ${book.pages}\nStatus: ${read}\nID: ${book.id}`;
+
+        element.dataset.id = book.id;
+
+        const button = document.createElement("button");
+
+        button.classList = "remove-button";
+        button.textContent = "Remove";
+
+        element.append(button);
 
         cards.append(element);
     }
