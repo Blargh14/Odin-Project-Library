@@ -44,15 +44,19 @@ form.addEventListener("submit", (e) => {
     form.reset();
 });
 
-function Book(author, title, pages, read) {
-    this.id = crypto.randomUUID();
-    this.author = author;
-    this.title = title;
-    this.pages = pages;
-    this.read = read;
-    this.toggle = function() {
+class Book {
+    constructor(author, title, pages, read) {
+        this.id = crypto.randomUUID();
+        this.author = author;
+        this.title = title;
+        this.pages = pages;
+        this.read = read;
+    }
+
+    toggle() {
         this.read = !this.read;
     }
+    
 }
 
 function addBookToLibrary(author, title, pages, read) {
