@@ -42,6 +42,10 @@ form.addEventListener("submit", (e) => {
     addBookToLibrary(formData.get("author"), formData.get("title"), formData.get("pages"), read);
 
     form.reset();
+
+    title.setCustomValidity("The title field must be filled!");
+    author.setCustomValidity("The author field must be filled!");
+    pages.setCustomValidity("The page count field must be filled!");
 });
 
 class Book {
@@ -108,3 +112,35 @@ function display() {
         cards.append(element);
     }
 }
+
+const title = document.querySelector("#title");
+const author = document.querySelector("#author");
+const pages = document.querySelector("#pages");
+
+title.setCustomValidity("The title field must be filled!");
+author.setCustomValidity("The author field must be filled!");
+pages.setCustomValidity("The page count field must be filled!");
+
+title.addEventListener("input", () => {
+  if (title.validity.valueMissing) {
+    title.setCustomValidity("The title field must be filled!");
+  } else {
+    title.setCustomValidity("");
+  }
+});
+
+author.addEventListener("input", () => {
+  if (author.validity.valueMissing) {
+    author.setCustomValidity("The author field must be filled!!");
+  } else {
+    author.setCustomValidity("");
+  }
+});
+
+pages.addEventListener("input", () => {
+  if (pages.validity.valueMissing) {
+    pages.setCustomValidity("The page count field must be filled!");
+  } else {
+    pages.setCustomValidity("");
+  }
+});
